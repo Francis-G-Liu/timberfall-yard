@@ -1,107 +1,126 @@
-/* Timberfall Yard: toolbar, canvas frame and status bar. Plain system fonts
-   and local colours only — the game loads nothing over the network. */
-html, body {
-  margin: 0;
-  padding: 0;
-  background: #20242a;
-  color: #f2ede3;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
+/* Timberfall Yard — warm timber-and-steel look for the yard shell. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
 body {
-  width: 1280px;
-  margin: 0 auto;
-}
-
-#toolbar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
   background: #2b2118;
-  border-bottom: 3px solid #171008;
+  color: #f3e8d3;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
 }
-
-.brand {
-  font-size: 19px;
+#yard-shell {
+  width: 1280px;
+  max-width: 100vw;
+  margin: 0 auto;
+  padding: 10px 12px 16px;
+}
+#yard-topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 2px 4px 10px;
+}
+.brand-mark { font-size: 26px; }
+.brand-name {
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: 0.5px;
-  color: #ffd94d;
-  white-space: nowrap;
+  color: #ffd98a;
 }
-
-.tools, .actions {
-  display: flex;
-  gap: 6px;
-  flex-wrap: nowrap;
-}
-
-.actions {
-  margin-left: auto;
-}
-
-button {
-  font: inherit;
+.brand-sub { color: #cbb28a; font-size: 13px; margin-left: 8px; }
+#yard-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat {
+  background: #3a2d1e;
+  border: 1px solid #5a4630;
+  border-radius: 8px;
+  padding: 5px 10px;
   font-size: 13px;
-  font-weight: 600;
-  color: #f2ede3;
-  background: #4a3520;
-  border: 1px solid #6b4e2e;
-  border-radius: 6px;
-  padding: 6px 9px;
+  color: #d9c4a0;
+}
+.stat b { color: #ffe9bb; font-size: 15px; }
+.stat.tower b { color: #9be28a; }
+.stat.goal { color: #ffd98a; }
+.stat.goal.done { background: #2f5a26; border-color: #7cc36a; color: #d8f5c8; }
+
+#yard-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #241a10;
+  border: 1px solid #4d3a24;
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+.tool, .action {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f3e8d3;
+  background: #4a3420;
+  border: 1px solid #6b4f30;
+  border-radius: 8px;
+  padding: 7px 12px;
   cursor: pointer;
-  white-space: nowrap;
 }
-
-button:hover {
-  background: #5d452a;
-}
-
-button.active {
-  background: #ffd94d;
+.tool:hover, .action:hover { background: #5d452a; }
+.tool.active {
+  background: #c98a2e;
+  border-color: #ffd98a;
   color: #241a08;
-  border-color: #ffd94d;
 }
-
-#btn-bridge {
-  background: #1d5c38;
-  border-color: #2e9e4f;
+.tool kbd {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  margin-left: 4px;
 }
+.tool.active kbd { background: rgba(255, 255, 255, 0.35); }
+.toolbar-sep { width: 1px; height: 26px; background: #4d3a24; margin: 0 4px; }
+.action.danger { background: #5c2620; border-color: #8a3b30; }
+.action.danger:hover { background: #743129; }
+.sound-toggle { margin-left: auto; font-size: 13px; color: #d9c4a0; cursor: pointer; }
+.sound-toggle input { accent-color: #c98a2e; }
 
-#btn-quake {
-  background: #6e2b1d;
-  border-color: #c0392b;
-}
-
-main {
-  line-height: 0;
-}
-
-#game {
+#yard-stage { position: relative; }
+#yard-canvas {
   display: block;
   width: 1280px;
-  height: 720px;
-  background: #7ec3ee;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 2px solid #5a4630;
+  background: #87a8c8;
+  cursor: crosshair;
   touch-action: none;
 }
-
-#statusbar {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  padding: 7px 12px;
-  background: #171008;
+#yard-hint {
+  margin-top: 8px;
   font-size: 13px;
-  color: #d8cdb8;
+  color: #cbb28a;
+  text-align: center;
 }
-
-#statusbar span {
-  white-space: nowrap;
+#yard-toast {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  background: rgba(36, 26, 16, 0.92);
+  border: 2px solid #ffd98a;
+  color: #ffe9bb;
+  font-size: 22px;
+  font-weight: 800;
+  padding: 14px 26px;
+  border-radius: 12px;
+  pointer-events: none;
 }
-
-#hint {
-  margin-left: auto;
-  color: #ffd94d;
-  overflow: hidden;
-  text-overflow: ellipsis;
+#yard-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #a98f68;
 }

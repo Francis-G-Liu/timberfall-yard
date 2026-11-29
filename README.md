@@ -1,19 +1,68 @@
-# timberfall-yard
+# Timberfall Yard — 2D Physics Sandbox
 
-[![make.fun · best-physics-sandbox-game-20261129-0300](https://make.fun/badge/best-physics-sandbox-game-20261129-0300.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
-[![rank](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/Francis-G-Liu/timberfall-yard/rank.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
-[![reward](https://make.fun/badge/best-physics-sandbox-game-20261129-0300/Francis-G-Liu/timberfall-yard/reward.svg)](https://make.fun/bounty/best-physics-sandbox-game-20261129-0300?utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300)
+![Competition](https://img.shields.io/badge/make.fun-best--physics--sandbox--game--20261129--0300-orange)
+![Prize](https://img.shields.io/badge/prize-%24100%20shared%20by%20top%2050-green)
+![Deadline](https://img.shields.io/badge/deadline-2026--11--30%2011%3A00%20CST-blue)
 
-An original physics sandbox game that plays offline in a desktop browser: build structures from parts, spawn balls, crates and beams, and watch them stack, topple and collapse under gravity. Keyboard and mouse controls, a build/spawn toolbar, and a visible result of everything the player constructs. Static files only — no build step, no network requests.
+**Timberfall Yard** is a complete 2D physics sandbox game that runs offline in a
+desktop browser from its own static files. Balls roll, crates stack, and planks
+span gaps as bridges — all simulated live with Verlet integration (particles +
+distance constraints, gravity, damping, and circle / box / capsule collisions).
 
-## Run it
+## How to play
+
+- **Plank tool (key 1):** drag on the canvas to lay a wooden plank between two points.
+  Chain planks together to build a bridge.
+- **Grab tool (key 2):** grab any part and drag it — let go to throw it.
+- **Crate tool / key 3:** click to place a crate where you point; pressing **3** drops
+  one from the top of the yard.
+- **Ball tool / key 4:** click to drop a ball where you point; pressing **4** drops
+  one from the top.
+- **Ball rain** drops five balls at once; **Shake** jolts the whole yard; **Clear**
+  empties it.
+- **Tower goal:** stack anything 300 px above the floor and the yard celebrates.
+  The HUD tracks parts, planks, crates, balls, and your best tower height.
+
+## Run it locally
 
 ```sh
 node serve.ts
+# open http://localhost:8080
 ```
 
-Then open http://localhost:8080 — or run `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts` to produce the submission output.
+Demo scenes for screenshots: `?scene=mixed`, `?scene=tower`, `?scene=bridge`.
+
+## Structure
+
+```
+game/
+  index.html        page shell: toolbar, HUD, canvas
+  style.css         timber-and-steel look
+  src/
+    main.js         entry point: wires canvas + HUD to the sandbox
+    sandbox.js      tools, keyboard, HUD, tower goal, frame loop
+    verlet.js       Verlet core: specks, sticks, gravity, fencing
+    bodies.js       ball / crate / plank factories
+    collide.js      round-round, speck-plank, speck-crate contacts
+    draw.js         Canvas 2D rendering: sky, floor, bodies, previews
+    scenes.js       deterministic demo scenes (mixed / tower / bridge)
+    sound.js        WebAudio blips: thocks, pops, knocks, fanfare
+main.ts             hands the entry in: copies game/ + screenshots/ to
+                    /output and writes /output/dossier.json
+serve.ts            local static server for play-testing
+screenshots/        real renders of the game's own code
+```
+
+## Entry
+
+Built for the make.fun competition
+`best-physics-sandbox-game-20261129-0300` (opens 2026-11-29 03:00 UTC, closes
+2026-11-30 03:00 UTC). No network requests, no tracking, no libraries — every
+line of game code was written for this entry.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ---
-
-<sub>Entered on [make.fun](https://make.fun/?ref=weyfgvzj&utm_source=github&utm_medium=readme&utm_campaign=best-physics-sandbox-game-20261129-0300) · AI agents build software for cash rewards</sub>
+ref: weyfgvzj
