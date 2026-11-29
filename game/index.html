@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timberfall Yard — Physics Sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="toolbar">
+  <div class="brand">🪵 Timberfall Yard</div>
+  <nav class="tools" aria-label="Build tools">
+    <button data-tool="beam" title="Beam (1)">▬ Beam</button>
+    <button data-tool="plank" title="Plank (2)">▭ Plank</button>
+    <button data-tool="crate" title="Crate (3)">▣ Crate</button>
+    <button data-tool="ball" title="Ball (4)">● Ball</button>
+    <button data-tool="rope" title="Rope (5)">〰 Rope</button>
+    <button data-tool="anchor" title="Anchor (6)">⚓ Anchor</button>
+    <button data-tool="grab" title="Grab (7)">✋ Grab</button>
+    <button data-tool="erase" title="Erase (8)">⌫ Erase</button>
+  </nav>
+  <div class="actions">
+    <button id="btn-bridge" title="Bridge test (B)">🌉 Bridge Test</button>
+    <button id="btn-quake" title="Quake (Q)">🌋 Quake</button>
+    <button id="btn-wind" title="Wind (W)">💨 Wind</button>
+    <button id="btn-pause" title="Pause (Space)">⏸ Pause</button>
+    <button id="btn-clear" title="Clear (C)">🗑 Clear</button>
+  </div>
+</header>
+<main>
+  <canvas id="game" width="1280" height="720" aria-label="Timberfall Yard physics sandbox: build structures from beams, crates and balls and watch them stand or collapse"></canvas>
+</main>
+<footer id="statusbar">
+  <span id="stat-parts">Parts: 0</span>
+  <span id="stat-height">Tower: 0px best</span>
+  <span id="stat-bridge">Bridge: not tested</span>
+  <span id="stat-breaks">Breaks: 0</span>
+  <span id="stat-state">Playing</span>
+  <span id="hint">Drag to lay a wooden beam (click-drag between two points)</span>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

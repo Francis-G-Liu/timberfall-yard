@@ -1,0 +1,107 @@
+/* Timberfall Yard: toolbar, canvas frame and status bar. Plain system fonts
+   and local colours only — the game loads nothing over the network. */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #20242a;
+  color: #f2ede3;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  width: 1280px;
+  margin: 0 auto;
+}
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #2b2118;
+  border-bottom: 3px solid #171008;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #ffd94d;
+  white-space: nowrap;
+}
+
+.tools, .actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.actions {
+  margin-left: auto;
+}
+
+button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f2ede3;
+  background: #4a3520;
+  border: 1px solid #6b4e2e;
+  border-radius: 6px;
+  padding: 6px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: #5d452a;
+}
+
+button.active {
+  background: #ffd94d;
+  color: #241a08;
+  border-color: #ffd94d;
+}
+
+#btn-bridge {
+  background: #1d5c38;
+  border-color: #2e9e4f;
+}
+
+#btn-quake {
+  background: #6e2b1d;
+  border-color: #c0392b;
+}
+
+main {
+  line-height: 0;
+}
+
+#game {
+  display: block;
+  width: 1280px;
+  height: 720px;
+  background: #7ec3ee;
+  touch-action: none;
+}
+
+#statusbar {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 7px 12px;
+  background: #171008;
+  font-size: 13px;
+  color: #d8cdb8;
+}
+
+#statusbar span {
+  white-space: nowrap;
+}
+
+#hint {
+  margin-left: auto;
+  color: #ffd94d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
